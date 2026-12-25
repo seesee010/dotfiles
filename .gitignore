@@ -40,3 +40,6 @@
 ###### tmux
 !.config/tmux/
 !.config/tmux/**
+
+!.config/foot/
+!.config/foot/**
