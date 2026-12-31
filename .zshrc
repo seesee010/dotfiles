@@ -265,3 +265,27 @@ alias calc='mathypad'
 
 # in ~/.zshrc
 bindkey -s ^f "tmux-sessionizer\n"
+
+path+=("$HOME/.blood/bin")
+path+=("$HOME/.local/bin/c3")
+
+alias reload-waybar="pkill -USR2 -x waybar"
+
+mic-monitor() {
+  local id
+  id=$(pactl list short modules | awk '$2 == "module-loopback" { print $1; exit }')
+
+  if [[ -n $id ]]; then
+    pactl unload-module "$id"
+    print "mic monitor: off"
+    return
+  fi
+
+  pactl load-module module-loopback latency_msec=20 >/dev/null
+  print "mic monitor: on"
+}
+
+# reload colors
+wal_sequences="${HOME:?is not set}/.cache/wal/sequences"
+[[ -r "$wal_sequences" ]] && cat "$wal_sequences"
+unset wal_sequences
